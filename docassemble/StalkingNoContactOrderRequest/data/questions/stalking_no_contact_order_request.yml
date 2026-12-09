@@ -3463,24 +3463,17 @@ attachment:
   editable: False
   pdf template file: op_summons.pdf
   fields:
-    - "county": ${ filing_county }
-    - "county__2": ${ filing_county }
-    - "obo_minor_cb": ${protect_whom["minor"]}
-    - "obo_high_risk_adult_cb": ${protect_whom["adult"]}
-    - "obo_child_or_adult_name": ${others_protected.full_names() if (protect_whom["minor"] or protect_whom["adult"]) else ""}
-    - "obo_minor_cb_2": ${protect_whom["minor"]}
-    - "obo_high_risk_adult_cb_2": ${protect_whom["adult"]}
-    - "obo_child_or_adult_name_2": ${others_protected.full_names() if (protect_whom["minor"] or protect_whom["adult"]) else ""}
-    - "protective_order_type_snco": ${True}
-    - "petitioner": ${ users[0].name_full() }
+    - "county__1": ${ filing_county.upper() }
+    - "county__2": ${ filing_county.upper() }
+    - "petitioner__1": ${ users[0].name_full() }
     - "petitioner__2": ${ users[0].name_full() }
     - "petitioner__3": ${ users[0].name_full() }
     - "respondent__1": ${other_parties[0].name_full()}
-    - "respondent__2": ${other_parties[0].name_full()}
-    - "respondent__3": ${other_parties[0].name_full()}
+    - "respondent__4": ${other_parties[0].name_full()}
     - "case_number__1": ${ case_number }
     - "case_number__2": ${ case_number }
     - "case_number__3": ${ case_number }
+    - "respondent__2": ${other_parties[0].name_full()}
     - "service_address_line_1": |
         % if other_parties[0].which_address == "add_service_address":
         ${other_parties[0].service_address.line_one(bare=True)}
@@ -3504,8 +3497,7 @@ attachment:
         ${phone_number_formatted(other_parties[0].phone_number)}
         % endif
     - "respondent_email": ${ other_parties[0].email_address }
-    - "additional_service_address_no": ${False if other_parties[0].bonus_service_check else True}
-    - "additional_service_address_yes": ${other_parties[0].bonus_service_check}
+    - "respondent__3": ${other_parties[0].name_full() if other_parties[0].bonus_service_check == True else ""}
     - "service_alt_address_line_1": |
         % if other_parties[0].bonus_service_check:
         % if other_parties[0].which_bonus_address == "home_address":
