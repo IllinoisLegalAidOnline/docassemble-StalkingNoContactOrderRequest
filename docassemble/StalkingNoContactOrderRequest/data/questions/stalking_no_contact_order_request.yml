@@ -3463,9 +3463,25 @@ attachment:
   editable: False
   pdf template file: op_summons.pdf
   fields:
-    - "county__1": ${ filing_county.upper() }
-    - "county__2": ${ filing_county.upper() }
-    - "petitioner__1": ${ users[0].name_full() }
+    - "county": ${ filing_county }
+    - "county__2": ${ filing_county }
+    - "obo_minor_cb": ${protect_whom["minor"]}
+    - "obo_high_risk_adult_cb": ${protect_whom["adult"]}
+    - "obo_child_or_adult_name": |
+        % if protect_whom["minor"] or protect_whom["adult"]:
+        % if others_protected.number_gathered() == 1:
+        ${others_protected[0].name_full()}
+        % elif others_protected.number_gathered() == 2:
+        ${others_protected.full_names()}
+        % elif others_protected.number_gathered() > 2:
+        ${others_protected[0].name_full()}, ${others_protected[1].name_full()}, et al.
+        % endif
+        % endif
+    - "obo_minor_cb_2": ${protect_whom["minor"]}
+    - "obo_high_risk_adult_cb_2": ${protect_whom["adult"]}
+    - "obo_child_or_adult_name_2": ${others_protected.full_names() if (protect_whom["minor"] or protect_whom["adult"]) else ""}
+    - "protective_order_type_snco": ${True}
+    - "petitioner": ${ users[0].name_full() }
     - "petitioner__2": ${ users[0].name_full() }
     - "petitioner__3": ${ users[0].name_full() }
     - "respondent__1": ${other_parties[0].name_full()}
